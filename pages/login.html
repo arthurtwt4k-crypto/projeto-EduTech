@@ -2,18 +2,18 @@
 <html lang="pt-BR">
     
     <head> <!-- CABEÇA DO SITE - CONFIGURAÇÕES E METADADOS-->
-       <title>Sobre - EduTech</title> <!--Título que aparece na aba do navegador-->
-            <meta charset="UTF-8"> <!--Permite acentos, cedilha e caracteres especiais-->
-            <meta name="viewport" content="width=device-width,initial-scale=1.0"> <!--Adapta o site para o tamanho da tela do dispositivo móvel -->
-            <meta name="description" content="Conheça os cursos da EduTech"> <!--Pequena descrição do site para Navegadores e Compartilhamento-->
-            <link rel="stylesheet" href="../CSS/style.css"> <!--Link a o código HTML com a página do CSS-->>
+       <title>Login - EduTech</title> <!--Título que aparece na aba do navegador-->
+        <meta charset="UTF-8"> <!--Permite acentos, cedilha e caracteres especiais-->
+        <meta name="viewport" content="width=device-width,initial-scale=1.0"> <!--Adapta o site para o tamanho da tela do dispositivo móvel -->
+        <meta name="description" content="Conheça os cursos da EduTech"> <!--Pequena descrição do site para Navegadores e Compartilhamento-->
+        <link rel="stylesheet" href="../CSS/style.css"> <!--Linka o código HTML com a página do CSS-->
     </head>
 
     <body> <!-- CORPO DO SITE - CONTEÚDO VISÍVEL PARA TODOS-->
 
-        <header class="topo"> <!-- CABEÇALHO DO CORPO DO SITE -->
-                <div class="logo">
-                    <a href="index.html">Edu<span>Tech</span></a>
+        <header> <!-- CABEÇALHO DO CORPO DO SITE -->
+                <div>
+                    <a href="index.html" class="logo" >Edu<span>Tech</span></a>
                 </div>
                 <nav class="menu">
                     <a href="../index.html">Início</a>
@@ -27,10 +27,10 @@
         <!-- CONTEÚDO DA PÁGINA DO SITE -->
         <main>
               
-            <section id="cotainerFormLogin">
+            <section id="cotainerFormLogin" class="login">
                     <h1>Login</h1>
                     <p>Acesse sua conta na EduTech</p>
-                    <form id="formLogin">
+                    <form id="formLogin" class="loginForm">
                           <label for="emailLogin">E-mail</label>
                           <input id="emailLogin" type="email" required>
                           <br>
@@ -38,6 +38,7 @@
                           <input id="senhaLogin" type="password" required>
                           <br>
                           <button type="submit">Entrar</button>
+                          <p id = "mensagemLogin"></p>
                     </form>
                     <p>Ainda não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
             </section>
@@ -47,10 +48,10 @@
         <!-- -------------------------- -->
 
         <footer> <!-- RODAPÉ DO CORPO DO SITE -->
-            <p>©2026 EduTech. Todos direitos reservados</p>
+            <p>2026 EduTech. Todos direitos reservados</p>
             <p><a href="contato.html">Entre em contato</a></p>
         </footer>
-
+        <script src = "../js/alt.js"></script>
     </body>
 
 </html>
