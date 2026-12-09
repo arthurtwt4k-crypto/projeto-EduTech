@@ -4,6 +4,17 @@ const express = require("express");
 // 2 - Importa o CORS - permite que o navegador "converse com o servidor"
 const cors = require("cors");
 
+// ==============================IMPORTAÇÕES=====================================
+// 2.1 - Importa a conexão com o banco de dados
+const db = require("../db.js");
+
+// 2.2 - Importar o sessin que permite gerenciar sessões de usuário
+const session = require("express-secion");
+
+// 2.3 - Importa o bcrypts - Para criptografar e comparar a senha.
+const bcrypts = require("bcryptjs");
+// ==============================================================================
+
 // 3 - Cria o SERVIDOR  (como ligar um PC)
 const app = express();
 
@@ -29,8 +40,39 @@ app.post("/contato",(req,res) => {
     res.send("Mensagem recebida com sucesso!");
     }); 
 
-app.post("/cadastro",(req,res) => {
+app.post("/cadastro",async (req,res) => {
+    try {
+        // const nome = req.body.nome
+        // const email = req.body.email
+        // const senha = req.body.senha
+        const {nome,email,senha} = req.body // forma destruturada js
 
+        if(!nome || !email || !senha){
+            return res.status(400).json ({erro:"Preencha todos os campos"})
+        }
+
+        // CRIA UM ARRAY [ROWS] e guardE dentro o resultado do select
+        const [rows] = db.execute("SELECT id FROM tb_usuarios where email =?", [email])
+        // Busca se o email existe no banco e retorna o id
+        
+        if(rows.lenght>0){
+            return res.status(400).json({erro: "E-mail já cadastrado."})
+        }
+
+        // Criptografa a senha e guarda dentro da varíavel
+        const senhaHash = await bcrypts.hash(senha,10)
+        // gera o hash da senha com custo 10(mais seguro)
+
+
+        await db.execute("INSERT INTO tb_usuarios(nome,email,senha) VALUES(?,?,?)"[nome,email,senhaHash])
+        // Substitui os ? oekis valores reais vindo do form
+
+        res.status(201).json(mensagem = "Cadastro realizado com sucesso")
+    } catch (error) {
+        // RETORNA SE O SERVIDOR NÃO CONSEGUIR CADASTRAR
+        console.error(error)
+        res.status(500).json({"Erro ao cadastrar usuário!"})
+    }
 });
 
 app.post("/login",(req,res) => {
