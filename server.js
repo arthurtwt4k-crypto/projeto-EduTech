@@ -6,7 +6,7 @@ const cors = require("cors");
 
 // ==============================IMPORTAÇÕES=====================================
 // 2.1 - Importa a conexão com o banco de dados
-const db = require("../db.js");
+const db = require("db.js");
 
 // 2.2 - Importar o sessin que permite gerenciar sessões de usuário
 const session = require("express-secion");
@@ -40,6 +40,8 @@ app.post("/contato",(req,res) => {
     res.send("Mensagem recebida com sucesso!");
     }); 
 
+    // Define a rota post "/cadastro"
+    // aponta para cadastro.html
 app.post("/cadastro",async (req,res) => {
     try {
         // const nome = req.body.nome
@@ -71,12 +73,55 @@ app.post("/cadastro",async (req,res) => {
     } catch (error) {
         // RETORNA SE O SERVIDOR NÃO CONSEGUIR CADASTRAR
         console.error(error)
-        res.status(500).json({"Erro ao cadastrar usuário!"})
+        res.status(500).json("Erro ao cadastrar usuário!")
     }
 });
 
-app.post("/login",(req,res) => {
-    
+// 7 - Define a rota post "/login"
+// aponta para login.html
+app.post("/login",async(req,res) => {
+    try{
+        const email = req.body.email
+        const senha = req.body.senha
+        if(!email || !senha){
+            return res.status (400).json({mensagem: "Preencha todos os campos"})
+        }
+
+        // Cria array [rows] e guardo dentro o resultado do select
+        const[rows] = await db.execute("SELECT id,nome,email,senha from tb_usuarios where email = ?",[email]) 
+        // Busca se o email existe no banco e retorna o ID
+
+        if(rows.lenght == 0){
+            // Retorna 401 se não achar o usuario com este email
+            return res.status(401).json({error: "Usúario não encontrado"});
+        }
+
+        const usuario =rows[0] // pega o primeiro(e único) resultado da linha da consulta SQL
+
+        // Descriptografar a senha e guardar dentro de uma variavel 
+        const senhaCorreta = await bcrypts.compare(senha,usuario.senha)
+        // comparar a senha digitada no form com a senha hash salva no banco (true/false)
+
+        if(!senhaCorreta){
+            // senha hash for diferente da senha digitada será false
+            return res.status(401).json({error: "Senha inválida"})
+        }
+
+        req.session.usuario = {
+            // Cria a sessão do servidor com os dados do usuário
+
+            1: usuario.id, // id interno do usuario
+            nome: usuario.nome, // nome para exibir na interface
+            email: usuario.email // email para referencia futura
+        }
+        res.status(200).json({mensagem: "Login realizado com sucesso!"}
+            // status 200 -> sucesso
+        )
+    }
+    catch(error){
+        console.error(error)
+        res.status(500).json({error: "Erro ao fazer login."})
+    }
 });
     // 9 - Inicia o servidor na porta 3000
     // Depois disso, o servidor fica "ouvindo" por novas mensagens
